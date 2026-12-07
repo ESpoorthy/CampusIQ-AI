@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Operational user profile without sensitive PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["STUDENT", "FACULTY", "ADMIN"] },
+        "department": { "type": "string", "maxLength": 120 },
+        "degree": { "type": "string", "maxLength": 120 },
+        "yearOfStudy": { "type": "number" },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII and personal academic/notification settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "rollNumber": { "type": "string", "maxLength": 64 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "cgpa": { "type": "number" },
+        "interests": { "type": "array" },
+        "notificationPrefs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "FacultyMarker": {
+      "title": "FacultyMarker",
+      "description": "Trusted faculty role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "department": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "department", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Verified campus announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "category": { "type": "string", "enum": ["Academic", "Examinations", "Placements", "Scholarships", "Campus Life", "Administration"] },
+        "targetAudience": { "type": "string", "maxLength": 120 },
+        "pinned": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "category", "targetAudience", "authorId", "authorName", "createdAt", "updatedAt"]
+    },
+    "AnnouncementRead": {
+      "title": "AnnouncementRead",
+      "description": "Per-user read state for announcements.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "announcementId": { "type": "string", "maxLength": 128 },
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "announcementId", "readAt"]
+    },
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "Campus event, hackathon, workshop, or placement drive.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "category": { "type": "string", "enum": ["Workshop", "Hackathon", "Seminar", "Placement Drive", "Internship", "Competition", "Cultural"] },
+        "organizer": { "type": "string", "maxLength": 140 },
+        "location": { "type": "string", "maxLength": 200 },
+        "eventDate": { "type": "string", "maxLength": 64 },
+        "deadline": { "type": "string", "maxLength": 64 },
+        "capacity": { "type": "number" },
+        "registrationUrl": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "organizer", "location", "eventDate", "createdBy", "createdAt", "updatedAt"]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "Student event registration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventTitle": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["Registered", "Cancelled"] },
+        "registeredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "eventId", "eventTitle", "status", "registeredAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Student assistance support request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "priority": { "type": "string", "enum": ["Low", "Normal", "High", "Urgent"] },
+        "status": { "type": "string", "enum": ["Submitted", "Under Review", "In Progress", "Resolved", "Closed"] },
+        "attachmentName": { "type": "string", "maxLength": 240 },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "department", "subject", "description", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "TicketMessage": {
+      "title": "TicketMessage",
+      "description": "Reply inside a support ticket.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["STUDENT", "FACULTY", "ADMIN"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketId", "senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "AcademicResource": {
+      "title": "AcademicResource",
+      "description": "Verified study resource or question paper.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "subjectCode": { "type": "string", "maxLength": 40 },
+        "department": { "type": "string", "maxLength": 120 },
+        "semester": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "enum": ["Notes", "Question Paper", "Tutorial", "Reference", "Syllabus"] },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "contentSummary": { "type": "string", "maxLength": 10000 },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subjectCode", "department", "category", "uploadedBy", "createdAt", "updatedAt"]
+    },
+    "KbDocument": {
+      "title": "KbDocument",
+      "description": "Official college knowledge base document metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 120 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "fileType": { "type": "string", "maxLength": 40 },
+        "chunkCount": { "type": "number" },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "fileName", "fileType", "chunkCount", "uploadedBy", "createdAt"]
+    },
+    "KbChunk": {
+      "title": "KbChunk",
+      "description": "Embedded text chunk from an official college document.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string", "maxLength": 128 },
+        "docTitle": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "chunkIndex": { "type": "number" },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "embedding": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docId", "docTitle", "category", "chunkIndex", "content", "embedding", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "User-scoped AI chatbot conversation session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "lastMessagePreview": { "type": "string", "maxLength": 300 },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a user's AI chat session.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "sources": { "type": "array" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "feedback": { "type": "string", "enum": ["none", "up", "down"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "role", "content", "createdAt"]
+    },
+    "CareerAssessment": {
+      "title": "CareerAssessment",
+      "description": "Student career assessment responses.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "academicStream": { "type": "string", "maxLength": 120 },
+        "degree": { "type": "string", "maxLength": 120 },
+        "yearOfStudy": { "type": "number" },
+        "cgpaRange": { "type": "string", "maxLength": 40 },
+        "technicalSkills": { "type": "array" },
+        "programmingLanguages": { "type": "array" },
+        "softSkills": { "type": "array" },
+        "interests": { "type": "array" },
+        "workEnvironment": { "type": "string", "maxLength": 120 },
+        "problemSolvingStyle": { "type": "string", "maxLength": 120 },
+        "careerGoals": { "type": "string", "maxLength": 1000 },
+        "preferredIndustries": { "type": "array" },
+        "learningPreference": { "type": "string", "maxLength": 120 },
+        "improvementAreas": { "type": "array" },
+        "weeklyStudyHours": { "type": "number" },
+        "questionnaireScores": { "type": "object" },
+        "status": { "type": "string", "enum": ["draft", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "academicStream", "degree", "status", "createdAt", "updatedAt"]
+    },
+    "CareerRecommendation": {
+      "title": "CareerRecommendation",
+      "description": "Generated career match, gap analysis, and customizable roadmap.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "assessmentId": { "type": "string", "maxLength": 128 },
+        "careerTitle": { "type": "string", "maxLength": 140 },
+        "overview": { "type": "string", "maxLength": 2000 },
+        "estimatedCompatibility": { "type": "number" },
+        "matchingSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "qualifications": { "type": "array" },
+        "technologies": { "type": "array" },
+        "certifications": { "type": "array" },
+        "learningResources": { "type": "array" },
+        "entryRoles": { "type": "array" },
+        "industries": { "type": "array" },
+        "growthOutlook": { "type": "string", "maxLength": 1000 },
+        "rationale": { "type": "string", "maxLength": 3000 },
+        "roadmapPhases": { "type": "array" },
+        "saved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "assessmentId", "careerTitle", "estimatedCompatibility", "roadmapPhases", "saved", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app user notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["Announcement", "Event", "Ticket", "Academic", "Career"] },
+        "link": { "type": "string", "maxLength": 200 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "read", "createdAt"]
+    },
+    "AcademicRecord": {
+      "title": "AcademicRecord",
+      "description": "Verified student course enrollment, attendance, and exam schedule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "courseCode": { "type": "string", "maxLength": 32 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "semester": { "type": "string", "maxLength": 40 },
+        "credits": { "type": "number" },
+        "attendancePct": { "type": "number" },
+        "internalMarks": { "type": "string", "maxLength": 40 },
+        "nextExamDate": { "type": "string", "maxLength": 64 },
+        "instructorName": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseCode", "courseTitle", "semester", "credits", "attendancePct", "updatedAt"]
+    },
+    "FeedbackItem": {
+      "title": "FeedbackItem",
+      "description": "Platform feedback submitted by users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "number" },
+        "message": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "rating", "message", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and governance audit trail.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorRole": { "type": "string", "enum": ["STUDENT", "FACULTY", "ADMIN"] },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Operational user profile records."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-isolated PII and notification preferences."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin role registry."
+    },
+    "/faculty/{userId}": {
+      "schema": { "$ref": "#/entities/FacultyMarker" },
+      "description": "Trusted faculty role registry."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Campus announcements."
+    },
+    "/announcement_reads/{readId}": {
+      "schema": { "$ref": "#/entities/AnnouncementRead" },
+      "description": "Read receipts for announcements."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CampusEvent" },
+      "description": "Campus events, workshops, and drives."
+    },
+    "/event_registrations/{regId}": {
+      "schema": { "$ref": "#/entities/EventRegistration" },
+      "description": "User registrations for campus events."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Student support requests."
+    },
+    "/support_tickets/{ticketId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TicketMessage" },
+      "description": "Conversation messages for a support ticket."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/AcademicResource" },
+      "description": "Academic study materials and question papers."
+    },
+    "/kb_documents/{docId}": {
+      "schema": { "$ref": "#/entities/KbDocument" },
+      "description": "Uploaded knowledge base documents for RAG."
+    },
+    "/kb_chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/KbChunk" },
+      "description": "Semantic text chunks and embeddings for RAG retrieval."
+    },
+    "/chat_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Persistent AI chatbot sessions."
+    },
+    "/chat_sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages in an AI chatbot session."
+    },
+    "/career_assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/CareerAssessment" },
+      "description": "Multi-step career assessments."
+    },
+    "/career_recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/CareerRecommendation" },
+      "description": "Career matches, skill gap analyses, and roadmaps."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app user notifications."
+    },
+    "/academics/{recordId}": {
+      "schema": { "$ref": "#/entities/AcademicRecord" },
+      "description": "Verified student academic course and attendance records."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackItem" },
+      "description": "Platform feedback submissions."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only security and governance logs."
+    }
+  }
+}
