@@ -69,3 +69,30 @@ npm run build
 - **Role-Based Access Control (RBAC):** Self-registration creates `STUDENT` profiles only (except the configured bootstrap Admin email), preventing client-side privilege escalation.
 - **PII Isolation:** Personal student details (`email`, `rollNumber`, `phone`, `cgpa`) live in `/users/{userId}/private/profile` accessible only to the account owner and verified Admins.
 - **Prompt Injection Defense:** Uploaded documents are sanitized before chunking and wrapped inside `<verified_college_document>` XML isolation tags.
+
+---
+
+## Learning Hub
+
+CampusIQ includes a protected, native Learning Hub for the AI for Engineers learning experience. It uses the existing React Router workspace, Firebase Authentication, design system, server-side Gemini configuration, and Firestore owner data. The standalone AI-For-Engineers project remains independent.
+
+### Routes
+
+- `/learning` and `/learning/ai-for-engineers` — Engineering learning dashboard.
+- `/learning/subjects` — Search/filter 19 engineering subjects, seven branches, and M1–M4 mathematics curriculum.
+- `/learning/tutor` — Engineering tutor with structured solutions, steps, concepts, verification, tips, confidence, Markdown/LaTeX, voice input, and camera capture.
+- `/learning/games` — Step Builder, Concept Matcher, Formula Quest, and Visual Solver.
+- `/learning/flashcards` — Original topic-organized engineering and mathematics flashcards with resume position.
+- `/learning/progress` — User activity chart, subject activity, and history with honest empty states.
+
+### Backend and data model
+
+`POST /api/learning/answer` verifies the Firebase ID token, validates question and subject lengths, rate limits by user, and calls the existing server-side Gemini client. It also supplies relevant snippets from the original built-in engineering knowledge base. No AI keys are sent to the browser. Existing campus chat and its Firestore sessions are unchanged.
+
+Learning records use `users/{uid}/learning/{entryId}`. Records include activity, subject exploration, flashcard position, game result, achievement, or tutor chat message. Firestore rules require a verified owner, limit record fields and sizes, deny updates, and do not allow a client to choose another user's path. Old standalone demo profile metrics are not imported.
+
+### Local development and verification
+
+Use the same environment and commands as the rest of CampusIQ. `GEMINI_API_KEY` enables tutor responses. Install dependencies with `npm install`, run `npm run dev`, and use `npm run build`, `npm run lint`, `npm test`, and `npm run lint:rules` for checks.
+
+Original AI-For-Engineers knowledge-base and flashcard material is adapted under the MIT License; the attribution and license notice are preserved in [`AI-For-Engineers-LICENSE`](./AI-For-Engineers-LICENSE). The standalone source repository was not modified.

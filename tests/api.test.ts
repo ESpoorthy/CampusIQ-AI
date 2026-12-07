@@ -40,6 +40,7 @@ describe('CampusIQ Express Backend API', () => {
     const spec = (await res.json()) as { openapi: string; paths: Record<string, unknown> };
     expect(spec.openapi).toBe('3.0.3');
     expect(spec.paths['/api/chat/ask']).toBeDefined();
+    expect(spec.paths['/api/learning/answer']).toBeDefined();
     expect(spec.paths['/api/career/recommend']).toBeDefined();
   });
 
@@ -48,6 +49,7 @@ describe('CampusIQ Express Backend API', () => {
       '/api/rag/ingest',
       '/api/rag/embed-query',
       '/api/chat/ask',
+      '/api/learning/answer',
       '/api/career/recommend',
     ];
 

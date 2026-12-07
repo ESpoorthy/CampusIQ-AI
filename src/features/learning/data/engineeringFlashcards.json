@@ -1,0 +1,222 @@
+[
+  {
+    "topic": "Calculus",
+    "front": "d/dx(xⁿ)",
+    "back": "n · xⁿ⁻¹\nPower Rule"
+  },
+  {
+    "topic": "Calculus",
+    "front": "∫ xⁿ dx",
+    "back": "xⁿ⁺¹ / (n+1) + C\nIntegration Power Rule"
+  },
+  {
+    "topic": "Calculus",
+    "front": "d/dx(sin x)",
+    "back": "cos x"
+  },
+  {
+    "topic": "Calculus",
+    "front": "d/dx(eˣ)",
+    "back": "eˣ  (unchanged!)"
+  },
+  {
+    "topic": "Calculus",
+    "front": "Chain Rule",
+    "back": "d/dx[f(g(x))] = f'(g(x))·g'(x)"
+  },
+  {
+    "topic": "Calculus",
+    "front": "∫ eˣ dx",
+    "back": "eˣ + C"
+  },
+  {
+    "topic": "Calculus",
+    "front": "Fundamental Theorem",
+    "back": "∫ₐᵇ f(x)dx = F(b) − F(a)"
+  },
+  {
+    "topic": "Algebra",
+    "front": "Quadratic Formula",
+    "back": "x = (−b ± √(b²−4ac)) / 2a"
+  },
+  {
+    "topic": "Algebra",
+    "front": "(a + b)²",
+    "back": "a² + 2ab + b²"
+  },
+  {
+    "topic": "Algebra",
+    "front": "Difference of Squares",
+    "back": "a² − b² = (a+b)(a−b)"
+  },
+  {
+    "topic": "Algebra",
+    "front": "Sum of Cubes",
+    "back": "a³ + b³ = (a+b)(a²−ab+b²)"
+  },
+  {
+    "topic": "Trigonometry",
+    "front": "sin²θ + cos²θ",
+    "back": "= 1  (Pythagorean Identity)"
+  },
+  {
+    "topic": "Trigonometry",
+    "front": "sin(A+B)",
+    "back": "sinA·cosB + cosA·sinB"
+  },
+  {
+    "topic": "Trigonometry",
+    "front": "tan θ",
+    "back": "sin θ / cos θ"
+  },
+  {
+    "topic": "Trigonometry",
+    "front": "cos(2θ)",
+    "back": "cos²θ − sin²θ\n= 1 − 2sin²θ"
+  },
+  {
+    "topic": "Linear Algebra",
+    "front": "det([[a,b],[c,d]])",
+    "back": "ad − bc"
+  },
+  {
+    "topic": "Linear Algebra",
+    "front": "Dot Product A·B",
+    "back": "|A||B|cos θ\n= ΣAᵢBᵢ"
+  },
+  {
+    "topic": "Linear Algebra",
+    "front": "Eigenvalue equation",
+    "back": "Av = λv\ndet(A − λI) = 0"
+  },
+  {
+    "topic": "Linear Algebra",
+    "front": "Cross Product |A×B|",
+    "back": "|A||B|sin θ"
+  },
+  {
+    "topic": "Statistics",
+    "front": "Mean",
+    "back": "x̄ = Σx / n"
+  },
+  {
+    "topic": "Statistics",
+    "front": "Standard Deviation",
+    "back": "σ = √(Σ(x−μ)² / n)"
+  },
+  {
+    "topic": "Statistics",
+    "front": "Bayes' Theorem",
+    "back": "P(A|B) = P(B|A)·P(A) / P(B)"
+  },
+  {
+    "topic": "Statistics",
+    "front": "Normal Distribution",
+    "back": "68% within 1σ\n95% within 2σ\n99.7% within 3σ"
+  },
+  {
+    "topic": "Physics",
+    "front": "Newton's 2nd Law",
+    "back": "F = ma\nForce = mass × acceleration"
+  },
+  {
+    "topic": "Physics",
+    "front": "Ohm's Law",
+    "back": "V = IR\nVoltage = Current × Resistance"
+  },
+  {
+    "topic": "Physics",
+    "front": "Kinetic Energy",
+    "back": "KE = ½mv²"
+  },
+  {
+    "topic": "Physics",
+    "front": "Work Done",
+    "back": "W = F·d·cos θ"
+  },
+  {
+    "topic": "Thermodynamics",
+    "front": "1st Law of Thermodynamics",
+    "back": "ΔU = Q − W\nEnergy is conserved"
+  },
+  {
+    "topic": "Thermodynamics",
+    "front": "2nd Law of Thermodynamics",
+    "back": "Entropy of isolated system\nalways increases"
+  },
+  {
+    "topic": "Thermodynamics",
+    "front": "Ideal Gas Law",
+    "back": "PV = nRT\nP=pressure, V=volume, T=temp"
+  },
+  {
+    "topic": "Thermodynamics",
+    "front": "Carnot Efficiency",
+    "back": "η = 1 − T_cold/T_hot"
+  },
+  {
+    "topic": "Fluid Mechanics",
+    "front": "Bernoulli's Equation",
+    "back": "P + ½ρv² + ρgh = constant"
+  },
+  {
+    "topic": "Fluid Mechanics",
+    "front": "Reynolds Number",
+    "back": "Re = ρvL/μ\nRe<2000: laminar\nRe>4000: turbulent"
+  },
+  {
+    "topic": "Fluid Mechanics",
+    "front": "Continuity Equation",
+    "back": "A₁v₁ = A₂v₂\n(mass conservation)"
+  },
+  {
+    "topic": "Electronics",
+    "front": "Logic Gate: NAND",
+    "back": "Output = NOT(A AND B)\nUniversal gate"
+  },
+  {
+    "topic": "Electronics",
+    "front": "Capacitor Energy",
+    "back": "E = ½CV²"
+  },
+  {
+    "topic": "Electronics",
+    "front": "Inductor Voltage",
+    "back": "V = L · dI/dt"
+  },
+  {
+    "topic": "Electronics",
+    "front": "Kirchhoff's Voltage Law",
+    "back": "ΣV = 0 around any closed loop"
+  },
+  {
+    "topic": "Control Systems",
+    "front": "Transfer Function",
+    "back": "G(s) = Output(s) / Input(s)\n(Laplace domain)"
+  },
+  {
+    "topic": "Control Systems",
+    "front": "PID Controller",
+    "back": "u(t) = Kp·e + Ki∫e dt + Kd·de/dt"
+  },
+  {
+    "topic": "Signals & Systems",
+    "front": "Fourier Transform",
+    "back": "F(ω) = ∫f(t)·e^(−jωt) dt"
+  },
+  {
+    "topic": "Signals & Systems",
+    "front": "Sampling Theorem",
+    "back": "fs ≥ 2·fmax\n(Nyquist criterion)"
+  },
+  {
+    "topic": "Strength of Materials",
+    "front": "Hooke's Law",
+    "back": "σ = E·ε\nStress = Young's Modulus × Strain"
+  },
+  {
+    "topic": "Strength of Materials",
+    "front": "Factor of Safety",
+    "back": "FoS = Ultimate Stress / Working Stress"
+  }
+]

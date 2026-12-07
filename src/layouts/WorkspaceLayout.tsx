@@ -2,6 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
+  ChevronDown,
+  ChevronRight,
+  BookOpenCheck,
+  BrainCircuit,
+  Gamepad2,
+  Layers3,
+  TrendingUp,
+  PanelLeftClose,
+  PanelLeftOpen,
   BookOpen,
   Calendar,
   Compass,
@@ -34,6 +43,8 @@ export function WorkspaceLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [learningExpanded, setLearningExpanded] = useState(() => window.location.pathname.startsWith('/learning'));
   const [notifOpen, setNotifOpen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [switchingAccount, setSwitchingAccount] = useState(false);
@@ -51,6 +62,7 @@ export function WorkspaceLayout() {
   }, [firebaseUser, location.pathname]);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
+  const compactSidebar = sidebarCollapsed && !mobileOpen;
 
   const handleMarkRead = async (notif: NotificationItem) => {
     if (!notif.read) {
@@ -108,12 +120,22 @@ export function WorkspaceLayout() {
     navItems.push({ to: '/admin', label: 'Admin Console', icon: ShieldCheck });
   }
 
-  const currentNav = navItems.find((item) => location.pathname.startsWith(item.to));
+  const currentNav = navItems.find((item) => item.to !== '/career' && location.pathname.startsWith(item.to)) || navItems.find((item) => item.to === '/career' && (location.pathname === '/career' || location.pathname.startsWith('/career/')));
+  const learningItems = [
+    { to: '/learning/ai-for-engineers', label: 'AI for Engineers', icon: BrainCircuit },
+    { to: '/learning/subjects', label: 'Explore Subjects', icon: BookOpenCheck },
+    { to: '/learning/tutor', label: 'Engineering AI Tutor', icon: MessageSquare },
+    { to: '/learning/games', label: 'Interactive Learning', icon: Gamepad2 },
+    { to: '/learning/flashcards', label: 'Flashcards', icon: Layers3 },
+    { to: '/learning/progress', label: 'Learning Progress', icon: TrendingUp },
+  ];
   const pageLabel =
     currentNav?.label ??
     (location.pathname.startsWith('/profile')
       ? 'Profile'
-      : location.pathname.startsWith('/settings')
+      : location.pathname.startsWith('/learning')
+        ? learningItems.find(item => location.pathname === item.to)?.label ?? 'Learning Hub'
+        : location.pathname.startsWith('/settings')
         ? 'Settings'
         : 'Workspace');
 
@@ -126,13 +148,16 @@ export function WorkspaceLayout() {
 
   const SidebarContent = (
     <div className="flex flex-col h-full bg-[#111A2E] border-r border-slate-400/15">
-      <div className="h-16 px-5 flex items-center justify-between border-b border-slate-400/15 shrink-0">
+      <div className={`h-16 ${compactSidebar ? 'px-3' : 'px-5'} flex items-center justify-between border-b border-slate-400/15 shrink-0`}>
         <Link
           to="/dashboard"
           className="font-display text-lg font-bold tracking-tight text-[#F8FAFC] whitespace-nowrap"
         >
-          CampusIQ
+          {!compactSidebar && 'CampusIQ'}
         </Link>
+        <button type="button" onClick={() => setSidebarCollapsed(v => !v)} className="hidden lg:flex p-2 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#16213A]" aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+          {compactSidebar ? <PanelLeftOpen className="w-4 h-4"/> : <PanelLeftClose className="w-4 h-4"/>}
+        </button>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
@@ -159,10 +184,18 @@ export function WorkspaceLayout() {
               }
             >
               <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{item.label}</span>
+              {!compactSidebar && <span className="truncate">{item.label}</span>}
             </NavLink>
           );
         })}
+        <div className="pt-1">
+          <button type="button" onClick={() => setLearningExpanded(v => !v)} aria-expanded={learningExpanded} title="Learning Hub" className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${location.pathname.startsWith('/learning') ? 'text-[#F8FAFC] bg-[#8B5CF6]/10' : 'text-[#C4B5FD] hover:bg-[#16213A]'}`}>
+            <BookOpenCheck className="w-4 h-4 shrink-0" aria-hidden="true"/>{!compactSidebar && <><span className="flex-1 text-left">Learning Hub</span>{learningExpanded ? <ChevronDown className="w-4 h-4"/> : <ChevronRight className="w-4 h-4"/>}</>}
+          </button>
+          {learningExpanded && <div className={`mt-1 space-y-1 ${compactSidebar ? '' : 'ml-3 border-l border-slate-400/15 pl-2'}`}>
+            {learningItems.map(item => { const Icon=item.icon; return <NavLink key={item.to} to={item.to} title={item.label} className={({isActive})=>`flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${isActive?'bg-[#8B5CF6]/15 text-white':'text-[#94A3B8] hover:text-white hover:bg-[#16213A]'}`}><Icon className="w-4 h-4 shrink-0" aria-hidden="true"/>{!compactSidebar&&<span className="truncate">{item.label}</span>}</NavLink>; })}
+          </div>}
+        </div>
       </nav>
 
       <div className="p-3 border-t border-slate-400/15 space-y-1.5 shrink-0 relative">
@@ -232,14 +265,14 @@ export function WorkspaceLayout() {
           ) : (
             <UserCircle className="w-8 h-8 text-[#C4B5FD] shrink-0" />
           )}
-          <div className="min-w-0 flex-1">
+          {!compactSidebar && <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-[#F8FAFC] truncate">
               {profile?.displayName || 'Campus Member'}
             </p>
             <p className="text-xs text-[#94A3B8] truncate">
               {roleLabel} · {profile?.department || 'General'}
             </p>
-          </div>
+          </div>}
         </Link>
 
         <div className="flex items-center gap-1.5">
@@ -249,7 +282,7 @@ export function WorkspaceLayout() {
             className="flex-1 flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-[#94A3B8] hover:text-red-300 hover:bg-[#16213A] transition-colors whitespace-nowrap"
           >
             <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Sign Out</span>
+            {!compactSidebar && <span>Sign Out</span>}
           </button>
 
           <button
@@ -274,7 +307,7 @@ export function WorkspaceLayout() {
   return (
     <div className="min-h-screen bg-[#0B1020] text-[#F8FAFC] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-[260px] shrink-0 sticky top-0 h-screen">
+      <aside className={`hidden lg:block ${compactSidebar ? 'w-[72px]' : 'w-[260px]'} shrink-0 sticky top-0 h-screen transition-[width] duration-200`}>
         {SidebarContent}
       </aside>
 

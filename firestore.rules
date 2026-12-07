@@ -354,6 +354,33 @@ service cloud.firestore {
         );
       allow delete: if isAdmin() && isValidId(userId);
 
+      // Learning Hub records are private to the verified account owner.
+      match /learning/{entryId} {
+        allow get, list: if isValidId(userId) && isOwner(userId);
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isOwner(userId)
+          && isValidId(entryId)
+          && incoming().keys().hasAll(['type', 'createdAt'])
+          && incoming().keys().hasOnly(['type', 'createdAt', 'subject', 'durationMinutes', 'question', 'answer', 'game', 'score', 'total', 'topic', 'cardIndex', 'role', 'content', 'title'])
+          && incoming().type in ['activity', 'subject_progress', 'flashcard_progress', 'game_result', 'achievement', 'chat_message']
+          && incoming().createdAt == request.time
+          && (!('subject' in incoming()) || (incoming().subject is string && incoming().subject.size() <= 120))
+          && (!('question' in incoming()) || (incoming().question is string && incoming().question.size() <= 4000))
+          && (!('answer' in incoming()) || (incoming().answer is string && incoming().answer.size() <= 40000))
+          && (!('content' in incoming()) || (incoming().content is string && incoming().content.size() <= 12000))
+          && (!('game' in incoming()) || (incoming().game is string && incoming().game.size() <= 60))
+          && (!('role' in incoming()) || incoming().role in ['user', 'assistant'])
+          && (!('score' in incoming()) || (incoming().score is number && incoming().score >= 0 && incoming().score <= 1000))
+          && (!('total' in incoming()) || (incoming().total is number && incoming().total >= 0 && incoming().total <= 1000))
+          && (!('cardIndex' in incoming()) || (incoming().cardIndex is number && incoming().cardIndex >= 0 && incoming().cardIndex <= 500))
+          && (!('durationMinutes' in incoming()) || (incoming().durationMinutes is number && incoming().durationMinutes >= 0 && incoming().durationMinutes <= 1440))
+          && (!('topic' in incoming()) || (incoming().topic is string && incoming().topic.size() <= 120))
+          && (!('title' in incoming()) || (incoming().title is string && incoming().title.size() <= 200));
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(userId) && isOwner(userId) && isValidId(entryId);
+      }
+
       // Isolated PII Subcollection
       match /private/{docId} {
         allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());

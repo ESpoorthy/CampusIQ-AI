@@ -9,6 +9,7 @@ import { CareerAssessmentInput, evaluateCareerMatches } from './server/careerEng
 import {
   embedTexts,
   generateCareerRationales,
+  generateEngineeringAnswer,
   generateGroundedChatResponse,
   isGeminiConfigured,
 } from './server/gemini.ts';
@@ -107,6 +108,9 @@ const openApiSpec = {
         security: [{ bearerAuth: [] }],
         responses: { '200': { description: 'Embedding vector' } },
       },
+    },
+    '/api/learning/answer': {
+      post: { summary: 'Generate an authenticated engineering tutor answer', security: [{ bearerAuth: [] }], responses: { '200': { description: 'Structured engineering explanation' } } },
     },
     '/api/chat/ask': {
       post: {
@@ -304,6 +308,23 @@ export function createApp() {
       }
     },
   );
+
+  // Authenticated engineering tutor response
+  app.post('/api/learning/answer', requireAuth, rateLimit(20, 60_000), async (req: AuthRequest, res) => {
+    const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
+    const subject = typeof req.body?.subject === 'string' ? req.body.subject.trim().slice(0, 120) : undefined;
+    if (!question || question.length > 4000) {
+      res.status(400).json({ error: 'Question must be between 1 and 4000 characters.' });
+      return;
+    }
+    try {
+      const answer = await generateEngineeringAnswer(question, subject);
+      res.json({ ...answer, question, source: 'CampusIQ Gemini engineering tutor', aiConfigured: true });
+    } catch (err) {
+      const mapped = mapGeminiError(err, 'The engineering tutor could not answer right now. Please try again.');
+      res.status(mapped.status).json({ error: mapped.message });
+    }
+  });
 
   // Hybrid Career Recommendation Engine + Gemini Explanations
   app.post(

@@ -221,3 +221,18 @@ export async function generateCareerRecommendationsApi(
   });
   return parseJsonResponse(res, 'Failed to compute career recommendations.');
 }
+
+
+export interface EngineeringAnswer {
+  question: string; solution: string; steps: string[]; concepts: string[]; verification: string;
+  tips: string[]; confidence: 'high' | 'medium' | 'low'; source: string; aiConfigured: boolean;
+}
+
+export async function askEngineeringTutorApi(question: string, subject?: string): Promise<EngineeringAnswer> {
+  const authHeaders = await getAuthHeaders();
+  const res = await fetch('/api/learning/answer', {
+    method: 'POST', headers: { ...authHeaders, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question, subject }), signal: AbortSignal.timeout(60_000),
+  });
+  return parseJsonResponse(res, 'Failed to reach the engineering tutor.');
+}

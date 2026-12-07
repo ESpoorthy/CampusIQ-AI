@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type } from '@google/genai';
+import engineeringKnowledge from './engineeringKnowledge.json';
 
 export interface RetrievedChunkInput {
   docId: string;
@@ -139,6 +140,93 @@ ${studentDepartment ? `The current user is affiliated with the ${studentDepartme
     }));
 
   return { answer, confidence, citations };
+}
+
+
+export interface EngineeringAnswer {
+  solution: string;
+  steps: string[];
+  concepts: string[];
+  verification: string;
+  tips: string[];
+  confidence: 'high' | 'medium' | 'low';
+  source: string;
+}
+
+export async function generateEngineeringAnswer(question: string, subject?: string): Promise<EngineeringAnswer> {
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const normalizedQuestion = normalize(question);
+  const asksForConcept = /\b(what is|define|explain|describe|meaning of|how does)\b/i.test(question);
+  const builtInConcepts = Object.entries(engineeringKnowledge)
+    .filter(([key]) => !['complex_numbers', 'differential_equations', 'arithmetic_progression', 'quadratic', 'integration', 'differentiation', 'laplace', 'determinant', 'eigenvalues', 'logarithm', 'trigonometry', 'fourier', 'probability'].includes(key))
+    .map(([key, raw]) => {
+      const entry = raw as { solution?: string; steps?: string[]; concepts?: string[]; verification?: string };
+      const terms = [key.replace(/_concept$/, '').replaceAll('_', ' '), ...(entry.concepts ?? [])];
+      const matched = terms.some(term => {
+        const normalizedTerm = normalize(term);
+        return normalizedTerm.length >= 4 && (normalizedQuestion.includes(normalizedTerm) || normalizedTerm.includes(normalizedQuestion));
+      });
+      return { entry, matched };
+    });
+  const local = asksForConcept ? builtInConcepts.find(item => item.matched)?.entry : undefined;
+  if (!isGeminiConfigured()) {
+    if (local?.solution) {
+      return {
+        solution: local.solution, steps: local.steps ?? [], concepts: local.concepts ?? [],
+        verification: local.verification ?? 'Review the explanation against your course material.', tips: [],
+        confidence: 'medium', source: 'Built-in engineering knowledge base',
+      };
+    }
+    return {
+      solution: 'The built-in topic set does not contain a direct match, and CampusIQ Gemini is not configured. Use this framework to start the problem, or ask a more specific concept question.',
+      steps: ['List the known values and the quantity to find.', 'Identify the governing principle from the relevant engineering subject.', 'Apply the principle step by step, keeping units consistent.', 'Check the result by substitution, dimensional analysis, or a limiting case.'],
+      concepts: [], verification: 'Verify assumptions and units against your course material.',
+      tips: ['Try naming the engineering subject or formula in your question.'], confidence: 'low',
+      source: 'Structured study guidance',
+    };
+  }
+  const ai = getClient();
+  const queryTokens = new Set(question.toLowerCase().split(/[^a-z0-9]+/).filter(token => token.length > 2));
+  const knowledge = Object.entries(engineeringKnowledge).map(([key, entry]) => {
+    const searchable = `${key} ${JSON.stringify(entry)}`.toLowerCase();
+    const score = [...queryTokens].filter(token => searchable.includes(token)).length;
+    return { key, entry, score };
+  }).filter(item => item.score > 0).sort((a,b) => b.score-a.score).slice(0, 4);
+  const response = await ai.models.generateContent({
+    model: 'gemini-4-hydrogen',
+    contents: `Engineering subject: ${subject || 'general engineering'}. Student question: ${question}
+
+Relevant built-in engineering knowledge, when applicable:
+${JSON.stringify(knowledge.map(({key,entry})=>({topic:key,...entry})))}`,
+    config: {
+      systemInstruction: 'You are an engineering tutor. Explain accurately and pedagogically. Use relevant built-in engineering knowledge as reference, while correcting any obvious mismatch or errors. For mathematical problems, show explicit derivation and check the result. Format equations as LaTeX using $...$ inline and $$...$$ for display. Keep assumptions explicit. Do not claim external citations. Respond only with the requested JSON fields.',
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          solution: { type: Type.STRING },
+          steps: { type: Type.ARRAY, items: { type: Type.STRING } },
+          concepts: { type: Type.ARRAY, items: { type: Type.STRING } },
+          verification: { type: Type.STRING },
+          tips: { type: Type.ARRAY, items: { type: Type.STRING } },
+          confidence: { type: Type.STRING, enum: ['high', 'medium', 'low'] },
+        },
+        required: ['solution', 'steps', 'concepts', 'verification', 'tips', 'confidence'],
+      },
+    },
+  });
+  const parsed = JSON.parse(response.text ?? '{}') as EngineeringAnswer;
+  if (typeof parsed.solution !== 'string' || !Array.isArray(parsed.steps) || !Array.isArray(parsed.concepts)) {
+    throw new Error('The engineering tutor returned an invalid response.');
+  }
+  return {
+    solution: parsed.solution.slice(0, 6000), steps: parsed.steps.filter((s): s is string => typeof s === 'string').slice(0, 15).map(s => s.slice(0, 700)),
+    concepts: parsed.concepts.filter((s): s is string => typeof s === 'string').slice(0, 12).map(s => s.slice(0, 100)),
+    verification: typeof parsed.verification === 'string' ? parsed.verification.slice(0, 1500) : '',
+    tips: Array.isArray(parsed.tips) ? parsed.tips.filter((s): s is string => typeof s === 'string').slice(0, 8).map(s => s.slice(0, 300)) : [],
+    confidence: ['high', 'medium', 'low'].includes(parsed.confidence) ? parsed.confidence : 'medium',
+    source: knowledge.length ? 'CampusIQ Gemini with built-in engineering knowledge' : 'CampusIQ Gemini engineering tutor',
+  };
 }
 
 export async function generateCareerRationales(params: {

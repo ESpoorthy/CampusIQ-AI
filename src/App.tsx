@@ -22,6 +22,12 @@ import { CareerDashboardPage } from './pages/CareerDashboardPage';
 import { FacultyDashboardPage } from './pages/FacultyDashboardPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import type { UserRole } from './types/campusiq';
+import { LearningDashboard } from './features/learning/pages/LearningDashboard';
+import { SubjectExplorer } from './features/learning/pages/SubjectExplorer';
+import { EngineeringTutor } from './features/learning/pages/EngineeringTutor';
+import { GamesPage } from './features/learning/pages/GamesPage';
+import { FlashcardsPage } from './features/learning/pages/FlashcardsPage';
+import { LearningProgressPage } from './features/learning/pages/LearningProgressPage';
 
 function FullScreenSpinner() {
   return (
@@ -96,6 +102,13 @@ export default function App() {
                 <Route path="/events" element={<EventsPage />} />
                 <Route path="/tickets" element={<TicketsPage />} />
                 <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="/learning" element={<LearningDashboard />} />
+                <Route path="/learning/ai-for-engineers" element={<LearningDashboard />} />
+                <Route path="/learning/subjects" element={<SubjectExplorer />} />
+                <Route path="/learning/tutor" element={<EngineeringTutor />} />
+                <Route path="/learning/games" element={<GamesPage />} />
+                <Route path="/learning/flashcards" element={<FlashcardsPage />} />
+                <Route path="/learning/progress" element={<LearningProgressPage />} />
                 <Route path="/career" element={<CareerDashboardPage />} />
                 <Route path="/career/assessment" element={<CareerAssessmentPage />} />
                 <Route path="/profile" element={<ProfilePage />} />

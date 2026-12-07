@@ -1,0 +1,600 @@
+{
+  "complex_numbers": {
+    "solution": "Converting z = 1 + i to polar form using r = |z| and θ = arg(z).",
+    "steps": [
+      "Step 1: Identify real and imaginary parts: a = 1, b = 1",
+      "Step 2: Calculate modulus: r = √(1² + 1²) = √2",
+      "Step 3: Calculate argument: θ = arctan(1/1) = π/4 (first quadrant)",
+      "Step 4: Write polar form: z = r(cosθ + i sinθ)",
+      "Step 5: Final answer: z = √2 (cos π/4 + i sin π/4) = √2 ∠ π/4"
+    ],
+    "concepts": [
+      "Complex Numbers",
+      "Polar Form",
+      "Modulus",
+      "Argument"
+    ],
+    "verification": "Check: √2·cos(π/4) + i·√2·sin(π/4) = 1 + i ✓"
+  },
+  "differential_equations": {
+    "solution": "Solving linear first-order ODE using integrating factor method.",
+    "steps": [
+      "Step 1: Standard form: dy/dx + P(x)y = Q(x)",
+      "Step 2: Identify P(x) = 2, Q(x) = 4",
+      "Step 3: Integrating factor: μ = e^(∫2 dx) = e^(2x)",
+      "Step 4: Multiply through: d/dx[y·e^(2x)] = 4e^(2x)",
+      "Step 5: Integrate both sides: y·e^(2x) = 2e^(2x) + C",
+      "Step 6: Final answer: y = 2 + Ce^(-2x)"
+    ],
+    "concepts": [
+      "ODE",
+      "Integrating Factor",
+      "Linear Equations"
+    ],
+    "verification": "Substitute back: dy/dx + 2y = -2Ce^(-2x) + 2(2 + Ce^(-2x)) = 4 ✓"
+  },
+  "arithmetic_progression": {
+    "solution": "Using AP formula Tₙ = a + (n-1)d.",
+    "steps": [
+      "Step 1: First term a = 4",
+      "Step 2: Common difference d = 9 - 4 = 5",
+      "Step 3: Formula: Tₙ = a + (n-1)d",
+      "Step 4: T₁₂ = 4 + (12-1)×5 = 4 + 55",
+      "Step 5: Final answer: T₁₂ = 59"
+    ],
+    "concepts": [
+      "Arithmetic Progression",
+      "Common Difference",
+      "nth Term"
+    ],
+    "verification": "Sequence: 4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 54, 59 ✓"
+  },
+  "quadratic": {
+    "solution": "Solving using the quadratic formula x = [-b ± √(b²-4ac)] / 2a.",
+    "steps": [
+      "Step 1: Identify coefficients: a = 2, b = -7, c = 3",
+      "Step 2: Discriminant: Δ = (-7)² - 4(2)(3) = 49 - 24 = 25",
+      "Step 3: √Δ = 5",
+      "Step 4: x₁ = (7+5)/4 = 3",
+      "Step 5: x₂ = (7-5)/4 = 0.5",
+      "Step 6: Solutions: x = 3 or x = 0.5"
+    ],
+    "concepts": [
+      "Quadratic Formula",
+      "Discriminant",
+      "Roots"
+    ],
+    "verification": "2(3)² - 7(3) + 3 = 18 - 21 + 3 = 0 ✓"
+  },
+  "integration": {
+    "solution": "Applying the power rule for integration: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C.",
+    "steps": [
+      "Step 1: Apply power rule to each term",
+      "Step 2: ∫3x² dx = 3·(x³/3) = x³",
+      "Step 3: Add constant of integration",
+      "Step 4: Final answer: x³ + C"
+    ],
+    "concepts": [
+      "Power Rule",
+      "Indefinite Integral",
+      "Constant of Integration"
+    ],
+    "verification": "Differentiate: d/dx(x³ + C) = 3x² ✓"
+  },
+  "differentiation": {
+    "solution": "Applying the power rule: d/dx(xⁿ) = n·xⁿ⁻¹.",
+    "steps": [
+      "Step 1: Apply power rule to each term",
+      "Step 2: d/dx(5x⁴) = 20x³",
+      "Step 3: d/dx(-3x²) = -6x",
+      "Step 4: Final answer: dy/dx = 20x³ - 6x"
+    ],
+    "concepts": [
+      "Power Rule",
+      "Differentiation",
+      "Polynomial Derivatives"
+    ],
+    "verification": "Each term differentiated independently using power rule ✓"
+  },
+  "laplace": {
+    "solution": "Using Laplace transform definition: L{f(t)} = ∫₀^∞ f(t)e^(-st) dt.",
+    "steps": [
+      "Step 1: Apply definition: L{e^(at)} = ∫₀^∞ e^(at)·e^(-st) dt",
+      "Step 2: Combine exponents: ∫₀^∞ e^((a-s)t) dt",
+      "Step 3: Integrate: [e^((a-s)t)/(a-s)]₀^∞",
+      "Step 4: Apply limits (s > a): 0 - 1/(a-s) = 1/(s-a)",
+      "Step 5: Final answer: L{e^(at)} = 1/(s-a), valid for s > a"
+    ],
+    "concepts": [
+      "Laplace Transform",
+      "Improper Integral",
+      "Exponential Functions"
+    ],
+    "verification": "Standard Laplace transform pair — verified in transform tables ✓"
+  },
+  "determinant": {
+    "solution": "Using 2×2 determinant formula: det = ad - bc.",
+    "steps": [
+      "Step 1: For matrix [[a,b],[c,d]], det = ad - bc",
+      "Step 2: Identify: a=2, b=3, c=1, d=4",
+      "Step 3: det = (2)(4) - (3)(1) = 8 - 3",
+      "Step 4: Final answer: det(A) = 5"
+    ],
+    "concepts": [
+      "Determinant",
+      "Matrix",
+      "Linear Algebra"
+    ],
+    "verification": "det ≠ 0, so matrix is invertible ✓"
+  },
+  "eigenvalues": {
+    "solution": "Finding eigenvalues by solving the characteristic equation det(A - λI) = 0.",
+    "steps": [
+      "Step 1: Set up characteristic equation: det(A - λI) = 0",
+      "Step 2: For 2×2 matrix [[a,b],[c,d]]: (a-λ)(d-λ) - bc = 0",
+      "Step 3: Expand: λ² - (a+d)λ + (ad-bc) = 0",
+      "Step 4: For [[4,1],[2,3]]: λ² - 7λ + (12-2) = 0 → λ² - 7λ + 10 = 0",
+      "Step 5: Factor: (λ-5)(λ-2) = 0",
+      "Step 6: Eigenvalues: λ₁ = 5, λ₂ = 2"
+    ],
+    "concepts": [
+      "Eigenvalues",
+      "Characteristic Equation",
+      "Determinant",
+      "Linear Algebra"
+    ],
+    "verification": "Trace = 4+3 = 7 = λ₁+λ₂ = 5+2 ✓  |  Det = 10 = λ₁·λ₂ = 5×2 ✓"
+  },
+  "logarithm": {
+    "solution": "Using the definition: log_b(x) = y means b^y = x.",
+    "steps": [
+      "Step 1: Recall log₁₀(x) asks: 10 to what power equals x?",
+      "Step 2: Express 1000 as power of 10: 1000 = 10³",
+      "Step 3: Therefore log₁₀(1000) = 3",
+      "Step 4: Final answer: log₁₀(1000) = 3"
+    ],
+    "concepts": [
+      "Logarithms",
+      "Inverse of Exponentiation",
+      "Base-10"
+    ],
+    "verification": "Check: 10³ = 1000 ✓"
+  },
+  "trigonometry": {
+    "solution": "Using unit circle definitions of trigonometric functions.",
+    "steps": [
+      "Step 1: Recall sin(θ) = y-coordinate on unit circle",
+      "Step 2: At 90°, coordinates are (0, 1)",
+      "Step 3: sin(90°) = 1, cos(90°) = 0, tan(90°) = undefined",
+      "Step 4: Key values: sin(0°)=0, sin(30°)=½, sin(45°)=√2/2, sin(60°)=√3/2, sin(90°)=1"
+    ],
+    "concepts": [
+      "Unit Circle",
+      "Trigonometric Functions",
+      "Special Angles"
+    ],
+    "verification": "sin²(θ) + cos²(θ) = 1 for all θ ✓"
+  },
+  "fourier": {
+    "solution": "Fourier series represents a periodic function as sum of sines and cosines.",
+    "steps": [
+      "Step 1: For f(x) on [-L, L], Fourier series: f(x) = a₀/2 + Σ[aₙcos(nπx/L) + bₙsin(nπx/L)]",
+      "Step 2: Calculate a₀ = (1/L)∫₋ₗᴸ f(x) dx",
+      "Step 3: Calculate aₙ = (1/L)∫₋ₗᴸ f(x)cos(nπx/L) dx",
+      "Step 4: Calculate bₙ = (1/L)∫₋ₗᴸ f(x)sin(nπx/L) dx",
+      "Step 5: For f(x)=x on [-π,π]: a₀=0, aₙ=0 (odd function), bₙ = 2(-1)^(n+1)/n",
+      "Step 6: Result: f(x) = 2[sin(x) - sin(2x)/2 + sin(3x)/3 - ...]"
+    ],
+    "concepts": [
+      "Fourier Series",
+      "Periodic Functions",
+      "Orthogonality",
+      "Harmonics"
+    ],
+    "verification": "Partial sums converge to f(x) at points of continuity ✓"
+  },
+  "probability": {
+    "solution": "Applying probability theory and statistical methods.",
+    "steps": [
+      "Step 1: Identify the type: classical, conditional, or Bayes' theorem",
+      "Step 2: Bayes' theorem: P(A|B) = P(B|A)·P(A) / P(B)",
+      "Step 3: P(B) = P(B|A)·P(A) + P(B|A')·P(A') (total probability)",
+      "Step 4: Substitute known values and calculate",
+      "Step 5: Verify: all probabilities must be between 0 and 1"
+    ],
+    "concepts": [
+      "Bayes' Theorem",
+      "Conditional Probability",
+      "Total Probability"
+    ],
+    "verification": "Sum of all mutually exclusive probabilities = 1 ✓"
+  },
+  "vector": {
+    "solution": "A vector is a mathematical quantity with both magnitude (size) and direction.",
+    "steps": [
+      "Step 1: Definition — A vector is represented as an arrow: length = magnitude, direction = arrow",
+      "Step 2: Notation — Written as v⃗ or bold v. In 2D: v = (x, y). In 3D: v = (x, y, z)",
+      "Step 3: Magnitude — |v| = √(x² + y²) in 2D, or √(x² + y² + z²) in 3D",
+      "Step 4: Addition — Add corresponding components: (a,b) + (c,d) = (a+c, b+d)",
+      "Step 5: Scalar multiplication — k·(x,y) = (kx, ky) — scales the magnitude",
+      "Step 6: Dot product — a⃗·b⃗ = |a||b|cos(θ) = axbx + ayby (gives a scalar)",
+      "Step 7: Cross product — a⃗×b⃗ gives a vector perpendicular to both (3D only)",
+      "Step 8: Unit vector — v̂ = v⃗/|v⃗| — magnitude 1, same direction"
+    ],
+    "concepts": [
+      "Vector",
+      "Magnitude",
+      "Direction",
+      "Dot Product",
+      "Cross Product"
+    ],
+    "verification": "Example: v = (3,4) → |v| = √(9+16) = √25 = 5 ✓"
+  },
+  "matrix_concept": {
+    "solution": "A matrix is a rectangular array of numbers arranged in rows and columns.",
+    "steps": [
+      "Step 1: Definition — An m×n matrix has m rows and n columns",
+      "Step 2: Notation — A = [[a₁₁, a₁₂], [a₂₁, a₂₂]] for a 2×2 matrix",
+      "Step 3: Addition — Add element by element (matrices must be same size)",
+      "Step 4: Multiplication — (AB)ᵢⱼ = Σ aᵢₖ·bₖⱼ (row × column dot product)",
+      "Step 5: Transpose — Aᵀ flips rows and columns: (Aᵀ)ᵢⱼ = Aⱼᵢ",
+      "Step 6: Inverse — A⁻¹ exists only if det(A) ≠ 0, and A·A⁻¹ = I",
+      "Step 7: Identity matrix I — diagonal 1s, rest 0s. A·I = A"
+    ],
+    "concepts": [
+      "Matrix",
+      "Rows",
+      "Columns",
+      "Matrix Operations",
+      "Inverse"
+    ],
+    "verification": "For 2×2: A⁻¹ = (1/det(A))·[[d,-b],[-c,a]] ✓"
+  },
+  "derivative_concept": {
+    "solution": "The derivative measures the instantaneous rate of change of a function.",
+    "steps": [
+      "Step 1: Definition — f'(x) = lim(h→0) [f(x+h) - f(x)] / h",
+      "Step 2: Geometric meaning — slope of the tangent line to the curve at point x",
+      "Step 3: Physical meaning — rate of change (velocity = derivative of position)",
+      "Step 4: Power rule — d/dx(xⁿ) = n·xⁿ⁻¹",
+      "Step 5: Product rule — d/dx(uv) = u'v + uv'",
+      "Step 6: Chain rule — d/dx[f(g(x))] = f'(g(x))·g'(x)",
+      "Step 7: Common derivatives — d/dx(sin x)=cos x, d/dx(eˣ)=eˣ, d/dx(ln x)=1/x"
+    ],
+    "concepts": [
+      "Derivative",
+      "Rate of Change",
+      "Tangent Line",
+      "Differentiation Rules"
+    ],
+    "verification": "f(x)=x² → f'(x)=2x. At x=3, slope=6 ✓"
+  },
+  "integral_concept": {
+    "solution": "Integration is the reverse of differentiation — it finds the area under a curve.",
+    "steps": [
+      "Step 1: Indefinite integral — ∫f(x)dx = F(x) + C, where F'(x) = f(x)",
+      "Step 2: Definite integral — ∫ₐᵇ f(x)dx = area under curve from a to b",
+      "Step 3: Power rule — ∫xⁿ dx = xⁿ⁺¹/(n+1) + C  (n ≠ -1)",
+      "Step 4: Fundamental theorem — ∫ₐᵇ f(x)dx = F(b) - F(a)",
+      "Step 5: Common integrals — ∫sin(x)dx = -cos(x)+C, ∫eˣdx = eˣ+C",
+      "Step 6: Techniques — substitution, integration by parts, partial fractions"
+    ],
+    "concepts": [
+      "Integration",
+      "Antiderivative",
+      "Area Under Curve",
+      "Fundamental Theorem"
+    ],
+    "verification": "∫3x²dx = x³+C → d/dx(x³+C) = 3x² ✓"
+  },
+  "limit_concept": {
+    "solution": "A limit describes the value a function approaches as the input approaches a point.",
+    "steps": [
+      "Step 1: Definition — lim(x→a) f(x) = L means f(x) → L as x → a",
+      "Step 2: Left limit — approach from the left: lim(x→a⁻)",
+      "Step 3: Right limit — approach from the right: lim(x→a⁺)",
+      "Step 4: Limit exists only if left limit = right limit",
+      "Step 5: Direct substitution — if f is continuous at a: lim(x→a) f(x) = f(a)",
+      "Step 6: L'Hôpital's rule — for 0/0 or ∞/∞: lim f/g = lim f'/g'"
+    ],
+    "concepts": [
+      "Limits",
+      "Continuity",
+      "L'Hôpital's Rule",
+      "One-sided Limits"
+    ],
+    "verification": "lim(x→0) sin(x)/x = 1 (standard result) ✓"
+  },
+  "eigenvalue_concept": {
+    "solution": "Eigenvalues and eigenvectors describe how a matrix transformation stretches space.",
+    "steps": [
+      "Step 1: Definition — For matrix A, if Av = λv then λ = eigenvalue, v = eigenvector",
+      "Step 2: Meaning — eigenvector only gets scaled (not rotated) by the matrix",
+      "Step 3: Finding eigenvalues — solve: det(A - λI) = 0",
+      "Step 4: Finding eigenvectors — for each λ, solve: (A - λI)v = 0",
+      "Step 5: Example — A=[[2,0],[0,3]]: eigenvalues λ=2 and λ=3",
+      "Step 6: Applications — PCA, vibration analysis, quantum mechanics, PageRank"
+    ],
+    "concepts": [
+      "Eigenvalues",
+      "Eigenvectors",
+      "Characteristic Equation",
+      "Linear Transformations"
+    ],
+    "verification": "Verify: A·v = λ·v for each pair ✓"
+  },
+  "laplace_concept": {
+    "solution": "The Laplace transform converts a time-domain function into the complex frequency domain.",
+    "steps": [
+      "Step 1: Definition — L{f(t)} = F(s) = ∫₀^∞ f(t)·e^(-st) dt",
+      "Step 2: Purpose — converts ODEs into algebraic equations (much easier to solve)",
+      "Step 3: Key pairs — L{1}=1/s, L{eᵃᵗ}=1/(s-a), L{sin(at)}=a/(s²+a²)",
+      "Step 4: Linearity — L{af+bg} = aF(s) + bG(s)",
+      "Step 5: Derivative rule — L{f'(t)} = sF(s) - f(0)",
+      "Step 6: Workflow — transform ODE → solve algebraically → inverse transform back"
+    ],
+    "concepts": [
+      "Laplace Transform",
+      "Frequency Domain",
+      "ODE Solving",
+      "Transform Pairs"
+    ],
+    "verification": "L{e^(at)} = 1/(s-a) verified by direct integration ✓"
+  },
+  "complex_concept": {
+    "solution": "A complex number has a real part and an imaginary part: z = a + bi.",
+    "steps": [
+      "Step 1: Definition — z = a + bi, where i = √(-1)",
+      "Step 2: Imaginary unit — i² = -1, i³ = -i, i⁴ = 1",
+      "Step 3: Addition — (a+bi) + (c+di) = (a+c) + (b+d)i",
+      "Step 4: Multiplication — (a+bi)(c+di) = (ac-bd) + (ad+bc)i",
+      "Step 5: Conjugate — z̄ = a - bi. z·z̄ = a² + b² (real number)",
+      "Step 6: Modulus — |z| = √(a²+b²)",
+      "Step 7: Polar form — z = r·e^(iθ) = r(cosθ + i sinθ)"
+    ],
+    "concepts": [
+      "Complex Numbers",
+      "Imaginary Unit",
+      "Modulus",
+      "Conjugate",
+      "Polar Form"
+    ],
+    "verification": "i² = -1 is the fundamental definition ✓"
+  },
+  "ohms_law": {
+    "solution": "Ohm's Law: V = IR — voltage equals current times resistance.",
+    "steps": [
+      "Step 1: Formula — V = I × R",
+      "Step 2: V = Voltage (Volts), I = Current (Amperes), R = Resistance (Ohms Ω)",
+      "Step 3: Rearrangements — I = V/R, R = V/I",
+      "Step 4: Power — P = VI = I²R = V²/R (Watts)",
+      "Step 5: Example — V=12V, R=4Ω → I = 12/4 = 3A, P = 12×3 = 36W"
+    ],
+    "concepts": [
+      "Ohm's Law",
+      "Voltage",
+      "Current",
+      "Resistance",
+      "Power"
+    ],
+    "verification": "Units: Volts = Amperes × Ohms ✓"
+  },
+  "newton": {
+    "solution": "Newton's Laws describe the relationship between force, mass, and motion.",
+    "steps": [
+      "Step 1: First Law — An object stays at rest or uniform motion unless a net force acts on it",
+      "Step 2: Second Law — F = ma (Force = mass × acceleration)",
+      "Step 3: Third Law — Every action has an equal and opposite reaction",
+      "Step 4: Units — F in Newtons (N), m in kg, a in m/s²",
+      "Step 5: Example — m=5kg, a=3m/s² → F = 15N"
+    ],
+    "concepts": [
+      "Newton's Laws",
+      "Force",
+      "Mass",
+      "Acceleration",
+      "Inertia"
+    ],
+    "verification": "1 Newton = 1 kg·m/s² ✓"
+  },
+  "gradient": {
+    "solution": "Gradient, divergence, and curl are vector calculus operators using ∇ (nabla).",
+    "steps": [
+      "Step 1: Gradient — ∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z) — points in direction of steepest increase",
+      "Step 2: Divergence — ∇·F = ∂Fx/∂x + ∂Fy/∂y + ∂Fz/∂z — measures outward flux",
+      "Step 3: Curl — ∇×F — measures rotation of a vector field",
+      "Step 4: Laplacian — ∇²f = ∂²f/∂x² + ∂²f/∂y² + ∂²f/∂z²",
+      "Step 5: Applications — fluid flow, electromagnetism, heat transfer"
+    ],
+    "concepts": [
+      "Gradient",
+      "Divergence",
+      "Curl",
+      "Vector Calculus",
+      "Nabla"
+    ],
+    "verification": "∇f points perpendicular to level curves of f ✓"
+  },
+  "taylor_series": {
+    "solution": "Taylor series expands a function as an infinite sum of polynomial terms.",
+    "steps": [
+      "Step 1: Formula — f(x) = f(a) + f'(a)(x-a) + f''(a)(x-a)²/2! + f'''(a)(x-a)³/3! + ...",
+      "Step 2: Maclaurin series — Taylor series centered at a=0",
+      "Step 3: eˣ = 1 + x + x²/2! + x³/3! + ... (converges for all x)",
+      "Step 4: sin(x) = x - x³/3! + x⁵/5! - ...",
+      "Step 5: cos(x) = 1 - x²/2! + x⁴/4! - ...",
+      "Step 6: Use first few terms for approximations near the expansion point"
+    ],
+    "concepts": [
+      "Taylor Series",
+      "Maclaurin Series",
+      "Power Series",
+      "Approximation"
+    ],
+    "verification": "At x=0: eˣ ≈ 1+x (linear approximation) ✓"
+  },
+  "dfa": {
+    "solution": "A Deterministic Finite Automaton (DFA) is a theoretical model of computation that accepts or rejects strings.",
+    "steps": [
+      "Step 1: Definition — A DFA is a 5-tuple (Q, Sigma, delta, q0, F)",
+      "Step 2: Q = finite set of states (e.g., {q0, q1, q2})",
+      "Step 3: Sigma = input alphabet (e.g., {0, 1})",
+      "Step 4: delta = transition function: state + input symbol -> next state",
+      "Step 5: q0 = initial start state, F = set of accept/final states (F subset Q)",
+      "Step 6: Operation — read input one symbol at a time, follow transitions",
+      "Step 7: Accept if final state is in F after reading all input, else reject",
+      "Step 8: Example — DFA accepting strings ending in '1': states {q0,q1}, delta(q0,1)=q1(accept), delta(q0,0)=q0"
+    ],
+    "concepts": [
+      "DFA",
+      "Finite Automata",
+      "Theory of Computation",
+      "Formal Languages",
+      "States",
+      "Transitions"
+    ],
+    "verification": "Trace input string through states — if final state in F, string is accepted"
+  },
+  "graph_theory": {
+    "solution": "Graph theory studies networks of nodes (vertices) connected by edges.",
+    "steps": [
+      "Step 1: Graph G = (V, E) — V = vertices (nodes), E = edges (connections)",
+      "Step 2: Directed graph: edges have direction. Undirected: bidirectional edges",
+      "Step 3: Degree — number of edges at a vertex. Sum of all degrees = 2|E|",
+      "Step 4: BFS (Breadth-First Search) — explore level by level using a queue",
+      "Step 5: DFS (Depth-First Search) — explore as deep as possible using stack/recursion",
+      "Step 6: Spanning tree — connects all vertices with |V|-1 edges, no cycles",
+      "Step 7: Dijkstra's algorithm — finds shortest path in weighted graph using greedy approach",
+      "Step 8: Adjacency matrix — A[i][j]=1 if edge (i,j) exists, else 0"
+    ],
+    "concepts": [
+      "Graph Theory",
+      "BFS",
+      "DFS",
+      "Spanning Tree",
+      "Dijkstra",
+      "Adjacency Matrix"
+    ],
+    "verification": "Tree property: |E| = |V|-1 and no cycles"
+  },
+  "boolean_algebra": {
+    "solution": "Boolean algebra deals with binary variables (0 and 1) and logical operations.",
+    "steps": [
+      "Step 1: Basic operations — AND (.), OR (+), NOT (') with values 0 or 1",
+      "Step 2: AND: 1.1=1, all others=0. OR: 0+0=0, all others=1. NOT: 0'=1, 1'=0",
+      "Step 3: Identity laws — A+0=A, A.1=A. Null laws — A+1=1, A.0=0",
+      "Step 4: Complement — A+A'=1, A.A'=0. Idempotent — A+A=A, A.A=A",
+      "Step 5: De Morgan's — (A.B)' = A'+B' and (A+B)' = A'.B'",
+      "Step 6: Simplification — use Boolean laws to minimize logic expressions",
+      "Step 7: Karnaugh map — group 1s in powers of 2 to find minimal SOP expression"
+    ],
+    "concepts": [
+      "Boolean Algebra",
+      "Logic Gates",
+      "Truth Tables",
+      "De Morgan's Laws",
+      "Karnaugh Map"
+    ],
+    "verification": "Verify by constructing truth table for original and simplified expression"
+  },
+  "numerical_methods": {
+    "solution": "Numerical methods solve mathematical problems using iterative computational algorithms.",
+    "steps": [
+      "Step 1: Newton-Raphson — x_{n+1} = x_n - f(x_n)/f'(x_n) for root finding",
+      "Step 2: Bisection method — halve interval [a,b] where f(a).f(b)<0 until convergence",
+      "Step 3: Euler's method — y_{n+1} = y_n + h.f(x_n, y_n) for solving ODEs",
+      "Step 4: Runge-Kutta (RK4) — more accurate ODE solver using 4 slope estimates",
+      "Step 5: Trapezoidal rule — integral approx = h/2.[f(x0)+2f(x1)+...+f(xn)]",
+      "Step 6: Gaussian elimination — row operations to solve Ax=b linear systems",
+      "Step 7: Error = truncation error (method) + round-off error (floating point arithmetic)"
+    ],
+    "concepts": [
+      "Newton-Raphson",
+      "Bisection",
+      "Euler Method",
+      "Runge-Kutta",
+      "Numerical Integration"
+    ],
+    "verification": "Compare numerical result with exact solution; check error tolerance"
+  },
+  "statistics": {
+    "solution": "Statistics involves collecting, analyzing, and interpreting numerical data.",
+    "steps": [
+      "Step 1: Mean (average) — x_bar = (sum of xi)/n",
+      "Step 2: Median — middle value when sorted. Even n: average of two middle values",
+      "Step 3: Mode — most frequently occurring value in the dataset",
+      "Step 4: Variance — sigma^2 = sum(xi - x_bar)^2 / n",
+      "Step 5: Standard deviation — sigma = sqrt(variance)",
+      "Step 6: Normal distribution — bell curve: 68% within 1sigma, 95% within 2sigma, 99.7% within 3sigma",
+      "Step 7: Z-score — z = (x - mu)/sigma (how many standard deviations from mean)"
+    ],
+    "concepts": [
+      "Mean",
+      "Variance",
+      "Standard Deviation",
+      "Normal Distribution",
+      "Z-score"
+    ],
+    "verification": "For symmetric data: mean = median = mode"
+  },
+  "z_transform": {
+    "solution": "The Z-transform converts discrete-time signals into the complex frequency domain.",
+    "steps": [
+      "Step 1: Definition — Z{x[n]} = X(z) = sum of x[n].z^(-n)",
+      "Step 2: Purpose — for discrete systems, analogous to Laplace for continuous systems",
+      "Step 3: Key pairs — Z{delta[n]}=1, Z{u[n]}=z/(z-1), Z{a^n.u[n]}=z/(z-a)",
+      "Step 4: Linearity — Z{ax[n]+by[n]} = aX(z) + bY(z)",
+      "Step 5: Time shift — Z{x[n-k]} = z^(-k).X(z)",
+      "Step 6: Inverse Z-transform — use partial fractions + Z-transform tables",
+      "Step 7: Region of convergence (ROC) — values of z for which X(z) converges"
+    ],
+    "concepts": [
+      "Z-Transform",
+      "Discrete Systems",
+      "Digital Signal Processing",
+      "ROC"
+    ],
+    "verification": "Verify using Z-transform tables and check ROC"
+  },
+  "pde": {
+    "solution": "PDEs involve functions of multiple variables and their partial derivatives.",
+    "steps": [
+      "Step 1: Partial derivative df/dx — differentiate w.r.t. x, treat other variables as constants",
+      "Step 2: Heat equation — du/dt = alpha^2.(d^2u/dx^2) — models heat diffusion",
+      "Step 3: Wave equation — d^2u/dt^2 = c^2.(d^2u/dx^2) — models wave propagation",
+      "Step 4: Laplace equation — d^2u/dx^2 + d^2u/dy^2 = 0 — steady-state problems",
+      "Step 5: Separation of variables — assume u(x,t) = X(x).T(t), separate into ODEs",
+      "Step 6: Apply boundary and initial conditions to find constants",
+      "Step 7: Final solution — superposition of separated solutions"
+    ],
+    "concepts": [
+      "PDEs",
+      "Heat Equation",
+      "Wave Equation",
+      "Separation of Variables"
+    ],
+    "verification": "Substitute solution back into PDE and verify boundary conditions"
+  },
+  "set_theory": {
+    "solution": "Set theory deals with collections of distinct objects called sets.",
+    "steps": [
+      "Step 1: Set — collection of distinct elements. A = {1, 2, 3}",
+      "Step 2: Union — A union B = all elements in A or B (or both)",
+      "Step 3: Intersection — A intersect B = elements in both A and B",
+      "Step 4: Difference — A - B = elements in A but not in B",
+      "Step 5: Complement — A' = all elements NOT in A (relative to universal set U)",
+      "Step 6: Subset — A subset B means every element of A is also in B",
+      "Step 7: Power set — P(A) = all subsets of A. If |A|=n, then |P(A)|=2^n",
+      "Step 8: De Morgan's — (A union B)' = A' intersect B' and (A intersect B)' = A' union B'"
+    ],
+    "concepts": [
+      "Set Theory",
+      "Union",
+      "Intersection",
+      "Complement",
+      "Power Set",
+      "De Morgan's Laws"
+    ],
+    "verification": "Verify using Venn diagrams or element-by-element checking"
+  }
+}
