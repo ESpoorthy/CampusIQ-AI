@@ -15,6 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import {
   askChatbotApi,
@@ -46,6 +47,7 @@ const SUGGESTED_PROMPTS = [
 
 export function ChatbotPage() {
   const { firebaseUser, profile } = useAuth();
+  const { theme } = useTheme();
   const { notify } = useToast();
 
   const [sessions, setSessions] = useState<ChatSession[]>([]);
@@ -461,7 +463,11 @@ export function ChatbotPage() {
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
                   ) : (
                     <div className="space-y-3">
-                      <div className="prose prose-invert prose-sm max-w-none prose-p:leading-relaxed prose-pre:bg-[#111A2E] prose-pre:border prose-pre:border-slate-400/15 prose-code:text-[#22D3EE]">
+                      <div
+                        className={`prose ${
+                          theme === 'dark' ? 'prose-invert' : ''
+                        } prose-sm max-w-none prose-p:leading-relaxed prose-pre:bg-[#111A2E] prose-pre:border prose-pre:border-slate-400/15 prose-code:text-[#22D3EE]`}
+                      >
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
                       </div>
 

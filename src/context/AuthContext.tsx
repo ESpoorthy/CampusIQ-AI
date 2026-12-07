@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
   signOut,
@@ -22,14 +23,27 @@ import type {
 } from '../types/campusiq';
 
 const BOOTSTRAP_ADMIN_EMAIL = '24wh1a6633@bvrithyderabad.edu.in';
+const RECENT_ACCOUNTS_KEY = 'campusiq_recent_accounts';
+
+export interface KnownAccount {
+  uid: string;
+  displayName: string;
+  email: string;
+  role: UserRole;
+  department?: string;
+  avatarUrl?: string;
+}
 
 interface AuthContextValue {
   authReady: boolean;
   firebaseUser: FirebaseUser | null;
   profile: UserProfile | null;
   privateProfile: UserPrivateProfile | null;
+  knownAccounts: KnownAccount[];
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
+  switchAccount: (loginHint?: string) => Promise<void>;
+  removeKnownAccount: (uid: string) => void;
   signOutUser: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   completeOnboarding: (data: {
@@ -66,12 +80,41 @@ const DEFAULT_PREFS: NotificationPrefs = {
   career: true,
 };
 
+function readKnownAccounts(): KnownAccount[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(RECENT_ACCOUNTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as KnownAccount[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveKnownAccounts(list: KnownAccount[]) {
+  try {
+    window.localStorage.setItem(RECENT_ACCOUNTS_KEY, JSON.stringify(list.slice(0, 6)));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [privateProfile, setPrivateProfile] = useState<UserPrivateProfile | null>(null);
+  const [knownAccounts, setKnownAccounts] = useState<KnownAccount[]>(readKnownAccounts);
   const [loading, setLoading] = useState(true);
+
+  const rememberAccount = useCallback((account: KnownAccount) => {
+    setKnownAccounts((prev) => {
+      const next = [account, ...prev.filter((a) => a.uid !== account.uid)].slice(0, 6);
+      saveKnownAccounts(next);
+      return next;
+    });
+  }, []);
 
   const loadOrInitializeUser = useCallback(async (fbUser: FirebaseUser) => {
     const uid = fbUser.uid;
@@ -119,9 +162,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setProfile(initialPublic);
         setPrivateProfile(initialPrivate);
+        rememberAccount({
+          uid,
+          displayName: initialPublic.displayName,
+          email: initialPrivate.email,
+          role: initialPublic.role,
+          department: initialPublic.department,
+          avatarUrl: initialPublic.avatarUrl,
+        });
       } else {
         const loadedPublic = publicSnap.data() as UserProfile;
         setProfile(loadedPublic);
+        rememberAccount({
+          uid,
+          displayName: loadedPublic.displayName,
+          email: fbUser.email || '',
+          role: loadedPublic.role,
+          department: loadedPublic.department,
+          avatarUrl: loadedPublic.avatarUrl,
+        });
 
         try {
           const privateSnap = await getDoc(privateRef);
@@ -146,7 +205,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       handleFirestoreError(err, OperationType.GET, `users/${uid}`);
     }
-  }, []);
+  }, [rememberAccount]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
@@ -173,6 +232,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     await signInWithPopup(auth, googleProvider);
+  }, []);
+
+  const switchAccount = useCallback(async (loginHint?: string) => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters(
+      loginHint
+        ? { prompt: 'select_account', login_hint: loginHint }
+        : { prompt: 'select_account' },
+    );
+    await signInWithPopup(auth, provider);
+  }, []);
+
+  const removeKnownAccount = useCallback((uid: string) => {
+    setKnownAccounts((prev) => {
+      const next = prev.filter((a) => a.uid !== uid);
+      saveKnownAccounts(next);
+      return next;
+    });
   }, []);
 
   const signOutUser = useCallback(async () => {
@@ -300,8 +377,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         firebaseUser,
         profile,
         privateProfile,
+        knownAccounts,
         loading,
         signInWithGoogle,
+        switchAccount,
+        removeKnownAccount,
         signOutUser,
         refreshProfile,
         completeOnboarding,

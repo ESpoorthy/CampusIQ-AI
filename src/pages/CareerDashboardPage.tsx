@@ -20,6 +20,7 @@ import {
   Square,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import {
   listCareerAssessments,
@@ -31,6 +32,7 @@ import type { CareerAssessment, CareerRecommendation } from '../types/campusiq';
 
 export function CareerDashboardPage() {
   const { firebaseUser } = useAuth();
+  const { theme } = useTheme();
   const { notify } = useToast();
   const navigate = useNavigate();
 
@@ -318,9 +320,10 @@ export function CareerDashboardPage() {
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0B1020',
-                        borderColor: 'rgba(148,163,184,0.2)',
-                        color: '#F8FAFC',
+                        backgroundColor: theme === 'dark' ? '#0B1020' : '#FFFFFF',
+                        borderColor:
+                          theme === 'dark' ? 'rgba(148,163,184,0.2)' : 'rgba(15,23,42,0.15)',
+                        color: theme === 'dark' ? '#F8FAFC' : '#0F172A',
                         fontSize: '12px',
                       }}
                     />

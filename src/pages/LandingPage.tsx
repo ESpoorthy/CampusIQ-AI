@@ -10,9 +10,12 @@ import {
   GraduationCap,
   LifeBuoy,
   MessageSquare,
+  Moon,
   Shield,
+  Sun,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const HERO_IMG = '/src/assets/images/hero_campusiq_platform_1796632983205.jpg';
 const AI_ADVISOR_IMG = '/src/assets/images/feature_ai_advisor_1796632982913.jpg';
@@ -41,6 +44,7 @@ const FAQS = [
 
 export function LandingPage() {
   const { firebaseUser } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
@@ -77,15 +81,43 @@ export function LandingPage() {
             >
               Campus Stories
             </a>
-            <a
-              href="#faq"
-              className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
-            >
-              FAQ
-            </a>
+            <div className="flex items-center gap-2.5 shrink-0">
+              <a
+                href="#faq"
+                className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              >
+                FAQ
+              </a>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="p-2 rounded-lg bg-[#111A2E] hover:bg-[#16213A] border border-slate-400/20 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors shrink-0"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                ) : (
+                  <Moon className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="md:hidden p-2 rounded-lg bg-[#111A2E] hover:bg-[#16213A] border border-slate-400/20 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors shrink-0"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
+              )}
+            </button>
             <Link
               to={primaryDestination}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"

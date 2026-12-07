@@ -12,23 +12,31 @@ import {
   Megaphone,
   Menu,
   MessageSquare,
+  Moon,
+  Settings,
   ShieldCheck,
+  Sun,
   UserCheck,
   UserCircle,
+  UserPlus,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { listNotifications, markNotificationRead } from '../services/firestoreData';
 import type { NotificationItem } from '../types/campusiq';
 
 export function WorkspaceLayout() {
-  const { profile, firebaseUser, signOutUser } = useAuth();
+  const { profile, firebaseUser, knownAccounts, switchAccount, signOutUser } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { notify } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [switchingAccount, setSwitchingAccount] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
 
   useEffect(() => {
@@ -63,6 +71,24 @@ export function WorkspaceLayout() {
     navigate('/');
   };
 
+  const handleMultiUserLogin = async (emailHint?: string) => {
+    setSwitchingAccount(true);
+    try {
+      await switchAccount(emailHint);
+      setSwitcherOpen(false);
+      notify('Account switched', 'Signed into the selected CampusIQ account.', 'success');
+      navigate('/dashboard');
+    } catch (err) {
+      notify(
+        'Switch cancelled',
+        err instanceof Error ? err.message : 'Unable to switch accounts.',
+        'info',
+      );
+    } finally {
+      setSwitchingAccount(false);
+    }
+  };
+
   const navItems = [
     { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
     { to: '/chat', label: 'AI Assistant', icon: MessageSquare },
@@ -72,6 +98,7 @@ export function WorkspaceLayout() {
     { to: '/tickets', label: 'Support Desk', icon: LifeBuoy },
     { to: '/resources', label: 'Resources', icon: FolderOpen },
     { to: '/career', label: 'Career Navigator', icon: Compass },
+    { to: '/settings', label: 'Settings', icon: Settings },
   ];
 
   if (profile?.role === 'FACULTY' || profile?.role === 'ADMIN') {
@@ -84,7 +111,11 @@ export function WorkspaceLayout() {
   const currentNav = navItems.find((item) => location.pathname.startsWith(item.to));
   const pageLabel =
     currentNav?.label ??
-    (location.pathname.startsWith('/profile') ? 'Profile Settings' : 'Workspace');
+    (location.pathname.startsWith('/profile')
+      ? 'Profile'
+      : location.pathname.startsWith('/settings')
+        ? 'Settings'
+        : 'Workspace');
 
   const roleLabel =
     profile?.role === 'ADMIN'
@@ -134,7 +165,59 @@ export function WorkspaceLayout() {
         })}
       </nav>
 
-      <div className="p-3 border-t border-slate-400/15 space-y-1 shrink-0">
+      <div className="p-3 border-t border-slate-400/15 space-y-1.5 shrink-0 relative">
+        {switcherOpen && (
+          <div className="absolute bottom-full left-3 right-3 mb-2 rounded-xl bg-[#0B1020] border border-slate-400/20 shadow-2xl overflow-hidden z-40">
+            <div className="px-3.5 py-2.5 border-b border-slate-400/15 flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#F8FAFC]">Multi-User Login</span>
+              <button
+                type="button"
+                onClick={() => setSwitcherOpen(false)}
+                className="text-[11px] text-[#94A3B8] hover:text-[#F8FAFC]"
+              >
+                Close
+              </button>
+            </div>
+            <div className="max-h-48 overflow-y-auto divide-y divide-slate-400/10">
+              {knownAccounts.map((acc) => {
+                const isActive = acc.uid === profile?.uid;
+                return (
+                  <button
+                    key={acc.uid}
+                    type="button"
+                    disabled={isActive || switchingAccount}
+                    onClick={() => handleMultiUserLogin(acc.email)}
+                    className={`w-full text-left px-3.5 py-2.5 transition-colors ${
+                      isActive
+                        ? 'bg-[#16213A]/60 cursor-default'
+                        : 'hover:bg-[#16213A]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-[#F8FAFC] truncate">
+                        {acc.displayName}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#22D3EE] shrink-0">
+                        {isActive ? 'Active' : acc.role}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#94A3B8] truncate">{acc.email}</p>
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              disabled={switchingAccount}
+              onClick={() => handleMultiUserLogin()}
+              className="w-full px-3.5 py-2.5 border-t border-slate-400/15 bg-[#111A2E] hover:bg-[#16213A] text-xs font-medium text-[#C4B5FD] flex items-center justify-center gap-2 transition-colors"
+            >
+              <UserPlus className="w-3.5 h-3.5" />
+              <span>{switchingAccount ? 'Opening Google...' : 'Add / Sign in Another User'}</span>
+            </button>
+          </div>
+        )}
+
         <Link
           to="/profile"
           className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#16213A] transition-colors"
@@ -158,14 +241,32 @@ export function WorkspaceLayout() {
             </p>
           </div>
         </Link>
-        <button
-          type="button"
-          onClick={handleSignOut}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-[#94A3B8] hover:text-red-300 hover:bg-[#16213A] transition-colors"
-        >
-          <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Sign Out</span>
-        </button>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="flex-1 flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-[#94A3B8] hover:text-red-300 hover:bg-[#16213A] transition-colors whitespace-nowrap"
+          >
+            <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Sign Out</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSwitcherOpen((prev) => !prev)}
+            title="Multi-User Login / Switch Account"
+            aria-label="Multi-User Login / Switch Account"
+            aria-expanded={switcherOpen}
+            className={`p-2 rounded-lg border transition-colors shrink-0 min-h-[38px] min-w-[38px] flex items-center justify-center ${
+              switcherOpen
+                ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#F8FAFC]'
+                : 'bg-[#0B1020] hover:bg-[#16213A] border-slate-400/15 text-[#94A3B8] hover:text-[#F8FAFC]'
+            }`}
+          >
+            <UserPlus className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -211,6 +312,20 @@ export function WorkspaceLayout() {
           </div>
 
           <div className="flex items-center gap-3 shrink-0 relative">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="p-2.5 rounded-lg bg-[#111A2E] hover:bg-[#16213A] border border-slate-400/15 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setNotifOpen((prev) => !prev)}

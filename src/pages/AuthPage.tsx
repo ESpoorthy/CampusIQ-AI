@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, GraduationCap, KeyRound, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, GraduationCap, KeyRound, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 
 type AuthTab = 'signin' | 'register' | 'recovery';
 
 export function AuthPage() {
   const { firebaseUser, profile, signInWithGoogle, loading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { notify } = useToast();
   const navigate = useNavigate();
   const [tab, setTab] = useState<AuthTab>('signin');
@@ -37,7 +39,7 @@ export function AuthPage() {
 
   return (
     <div className="min-h-screen bg-[#0B1020] text-[#F8FAFC] flex flex-col justify-between p-6">
-      <div className="max-w-[1100px] w-full mx-auto">
+      <div className="max-w-[1100px] w-full mx-auto flex items-center justify-between gap-4">
         <Link
           to="/"
           className="inline-flex items-center gap-2 text-sm text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
@@ -45,6 +47,19 @@ export function AuthPage() {
           <ArrowLeft className="w-4 h-4" />
           Back to CampusIQ
         </Link>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="p-2 rounded-lg bg-[#111A2E] hover:bg-[#16213A] border border-slate-400/20 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+          ) : (
+            <Moon className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
       <div className="max-w-md w-full mx-auto my-10 rounded-2xl bg-[#111A2E] border border-slate-400/20 p-7 sm:p-8 shadow-2xl">
